@@ -25,14 +25,15 @@ return {
       }
     end
 
-    -- Vim / Diffview diff buffers: Dracula defaults use bright green fill on DiffAdd
-    -- (unreadable when an entire new file is highlighted).
+    -- Vim / Diffview diff buffers: keep a soft BACKGROUND tint only, so treesitter
+    -- syntax colors (fg) show through on added/deleted lines. Setting fg here would
+    -- override the per-token syntax colors and make the whole line one flat color.
     local function diff_hl(colors)
       return {
-        DiffAdd = { fg = colors.fg, bg = "#2e3a32" },
-        DiffDelete = { fg = colors.fg, bg = "#3a2e2e" },
-        DiffChange = { fg = colors.fg, bg = "NONE" },
-        DiffText = { fg = colors.fg, bg = "#3a3d4a" },
+        DiffAdd = { bg = "#2e3a32" },
+        DiffDelete = { bg = "#3a2e2e" },
+        DiffChange = { bg = "NONE" },
+        DiffText = { bg = "#3a3d4a" },
       }
     end
 

@@ -35,7 +35,7 @@ brew "ast-grep"
 brew "mprocs"
 brew "bitwarden-cli"
 brew "cargo-update"
-# neovim is managed by bob (version manager) — pin 0.11.x to avoid 0.12 plugin breakage
+# neovim is managed by bob (version manager)
 brew "bob"
 brew "ouch"
 brew "poppler"

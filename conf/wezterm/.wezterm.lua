@@ -165,9 +165,10 @@ config.visual_bell = {
 }
 
 -- Kitty keyboard protocol — richer key reporting (distinguishes Ctrl+I from Tab,
--- preserves all home-row-mods bits from Kyria into Neovim/tmux). If a TUI ever
--- shows garbled escape sequences, flip this to false.
-config.enable_kitty_keyboard = true
+-- preserves all home-row-mods bits from Kyria into Neovim/tmux). Disabled:
+-- causes huge Escape delay in Neovim 0.12+ (key release events + WezTerm bug
+-- wezterm/wezterm#3621). Ctrl+K/Ctrl+Shift+K still work without it.
+config.enable_kitty_keyboard = false
 
 -- Environment — when WezTerm is launched from Finder/Dock, its PATH is the
 -- bare macOS default (no /opt/homebrew/bin). Interactive shells fix themselves

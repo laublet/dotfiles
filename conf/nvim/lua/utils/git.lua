@@ -10,7 +10,7 @@ function M.root(buf)
   local path = vim.api.nvim_buf_get_name(buf)
 
   local start
-  if path ~= "" and not path:match("^%w+://") and vim.loop.fs_stat(path) then
+  if path ~= "" and not path:match("^%w+://") and vim.uv.fs_stat(path) then
     start = vim.fs.dirname(path)
   else
     start = vim.fn.getcwd()

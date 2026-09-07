@@ -31,7 +31,7 @@ return {
         },
         sort = task_list.sort_finished_recently,
       })
-      if vim.tbl_isempty(tasks) then
+      if #tasks == 0 then
         vim.notify("No tasks found", vim.log.levels.WARN)
       else
         overseer.run_action(tasks[1], "restart")

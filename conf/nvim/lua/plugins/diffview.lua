@@ -4,9 +4,6 @@
 
 local api = vim.api
 
-local diffview_winhl =
-  "DiffAdd:DiffviewDiffAdd,DiffDelete:DiffviewDiffDelete,DiffChange:DiffviewDiffChange,DiffText:DiffviewDiffText"
-
 local NEW_FILE_STATUS = { A = true, ["?"] = true }
 
 ---@param bufnr integer
@@ -120,10 +117,16 @@ local function apply_diffview_window(bufnr, ctx)
     vim.wo.foldmethod = "diff"
     vim.wo.foldenable = true
     vim.wo.foldcolumn = "1"
-    vim.opt_local.winhighlight = diffview_winhl
+    -- winhighlight is managed by diffview itself (enhanced_diff_hl mode)
   end
 
-  enable_treesitter(bufnr)
+  -- Plain new/untracked files can have an empty filetype, so start treesitter
+  -- explicitly (with filetype detection). Regular diff buffers are handled by
+  -- the global FileType autocmd in treesitter.lua; their syntax colors coexist
+  -- with diff highlighting thanks to bg-only diff groups in dracula.lua.
+  if plain then
+    enable_treesitter(bufnr)
+  end
 end
 
 --- Run in the diff window; re-check once after diff highlighting is computed.

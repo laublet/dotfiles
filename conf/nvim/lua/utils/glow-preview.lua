@@ -83,7 +83,7 @@ end
 
 local function tmp_file()
   local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-  if vim.tbl_isempty(lines) then
+  if #lines == 0 then
     notify_err("buffer is empty")
     return nil
   end
@@ -143,9 +143,9 @@ local function open_window(file)
     border = config.border,
   })
 
-  vim.api.nvim_win_set_option(state.win, "winblend", 0)
-  vim.api.nvim_buf_set_option(state.buf, "bufhidden", "wipe")
-  vim.api.nvim_buf_set_option(state.buf, "filetype", "glowpreview")
+  vim.wo[state.win].winblend = 0
+  vim.bo[state.buf].bufhidden = "wipe"
+  vim.bo[state.buf].filetype = "glowpreview"
 
   local map_opts = { silent = true, buffer = state.buf }
   vim.keymap.set("n", "q", close, map_opts)

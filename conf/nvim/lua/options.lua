@@ -83,10 +83,12 @@ if not vim.g.vscode then
   vim.cmd([[set whichwrap+=<,>,[,],h,l]])
 
   -- Auto-reload files changed outside Neovim (e.g. by Cursor, git, etc.)
-  vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold" }, {
+  -- NOTE: NOT on BufEnter — checktime there reloads the buffer and clears
+  -- treesitter highlighting, causing a visible flash on every buffer switch.
+  vim.api.nvim_create_autocmd({ "CursorHold" }, {
     callback = function()
       if vim.fn.getcmdwintype() == "" then
-        vim.cmd("checktime")
+        pcall(vim.cmd, "checktime")
       end
     end,
   })

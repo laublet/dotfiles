@@ -70,6 +70,32 @@ return {
       pattern = "PersistenceLoadPost",
       callback = prune_startup_buffers,
     })
+
+    -- Prevent personal dotfiles in the home directory (e.g. .npmrc, .zshrc)
+    -- from being saved in sessions. They clutter sessions and get restored
+    -- unexpectedly when opening nvim from the home directory.
+    -- Only unmodified buffers are closed — if you're actively editing one,
+    -- it stays in the session.
+    -- Project dotfiles (e.g. .env, .gitignore in subdirectories) are NOT filtered.
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "PersistenceSavePre",
+      callback = function()
+        local home = vim.fn.expand("~")
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+          local name = vim.api.nvim_buf_get_name(buf)
+          if name ~= "" and not vim.bo[buf].modified then
+            local tail = vim.fn.fnamemodify(name, ":t")
+            -- Match single-dot hidden files (no extension per Vim's :e) in ~
+            if tail:match("^%.[a-zA-Z][%w_%-]*$")
+              and vim.fn.fnamemodify(name, ":e") == ""
+              and vim.fn.fnamemodify(name, ":p:h") == home
+            then
+              pcall(vim.api.nvim_buf_delete, buf, { force = true })
+            end
+          end
+        end
+      end,
+    })
   end,
   keys = {
     { "<leader>qs", function() require("persistence").load() end, desc = "Restore session (cwd)" },

@@ -54,6 +54,7 @@ HELP: dict[str, str] = {
     "starship.md": "`starship explain` · `starship --help`",
     "tldr.md": "`tldr <command>` (this *is* the help) · `tldr --help`",
     "tokei.md": "`tokei --help`",
+    "top-cli-tools.md": "`cheat top-cli-tools` · chaque outil a sa propre cheatsheet (`cheat <nom>`)",
     "tridactyl.md": "`:help` in Tridactyl command line · [wiki](https://github.com/tridactyl/tridactyl/wiki)",
     "tui-guide.md": "`tui` (launcher) · then `?` inside the chosen TUI",
     "vim-fundamentals.md": "`:help` · `:help user-manual` · `:help {topic}`",

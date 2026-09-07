@@ -39,3 +39,17 @@ Host raspberrypi pi5 pi-lab
 
 Host raspberrypi-ts pi5-ts pi-lab-ts
   HostName pi5.tail6c9b30.ts.net
+
+# Synology NAS DS920+ — LAN + Tailscale
+Host kish kish-ts
+  User admin
+  IdentityFile ~/.ssh/kish
+  IdentitiesOnly yes
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+
+Host kish
+  HostName 192.168.1.45
+
+Host kish-ts
+  HostName kish.tail6c9b30.ts.net

@@ -14,3 +14,4 @@ Host codeberg.org
   User git
   IdentityFile ~/.ssh/codeberg_ed25519
   IdentitiesOnly yes
+

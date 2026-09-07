@@ -3,11 +3,11 @@
   "dataview",
   "obsidian-vimrc-support",
   "templater-obsidian",
-  "obsidian-spaced-repetition",
   "notebook-navigator",
   "todoist-sync-plugin",
   "heatmap-tracker",
   "obsidian-advanced-uri",
   "hoarder-sync",
-  "obsidian-livesync"
+  "obsidian-livesync",
+  "obsidian-spaced-repetition"
 ]

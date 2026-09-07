@@ -1,6 +1,6 @@
 # CLI toolbox — what to use for what
 
-> **Help:** `cheat` (fzf all sheets) · `cheat <name>`
+> **Help:** `cheat` (fzf all sheets) · `cheat <name>` · `cheat top-cli-tools` (curated best-of list)
 
 > Quick reference: "I want to do X" → use this tool.
 > Run `cheat <tool>` for the full cheatsheet of any tool listed here, or `tui` to fuzzy-launch a TUI directly.

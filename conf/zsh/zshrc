@@ -102,6 +102,11 @@ if command -v go &>/dev/null; then
   export PATH="$(go env GOPATH)/bin:$PATH"
 fi
 
+# Dedupe PATH (keeps first occurrence). /opt/homebrew/bin and .local/bin are
+# added by both zshenv/zshrc and ~/.zprofile (brew shellenv), so login shells
+# end up with duplicates. Must run AFTER all PATH prepends above.
+typeset -U path
+
 # ── OSC 133 — semantic prompts (WezTerm/iTerm2/Kitty/Ghostty) ────
 # Hand-rolled minimal FinalTerm subset matching WezTerm's official shell
 # integration script (assets/shell-integration/wezterm.sh). Required by:

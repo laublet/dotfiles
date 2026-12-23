@@ -17,4 +17,4 @@ fi
 export MCP_URL="${RESEARCH_VAULT_MCP_URL:-https://mcp-research.loicaublet.fr/mcp}"
 
 # Use the Node.js bridge instead of mcp-remote (which doesn't relay responses).
-exec /Users/loic.aublet/.local/bin/mcp-http-bridge "$@"
+exec "$HOME"/.local/bin/mcp-http-bridge "$@"

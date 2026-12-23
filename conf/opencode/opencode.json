@@ -41,7 +41,7 @@
     "research-vault": {
       "type": "local",
       "command": [
-        "/Users/loic.aublet/.local/bin/research-vault-mcp-remote"
+        "{env:HOME}/.local/bin/research-vault-mcp-remote"
       ]
     }
   }

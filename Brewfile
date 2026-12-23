@@ -33,7 +33,7 @@ brew "mas"
 brew "mise"
 brew "oxlint"
 brew "ast-grep"
-brew "mprocs"
+brew "dekit" # formerly mprocs (still ships the `mprocs` binary)
 brew "bitwarden-cli"
 brew "cargo-update"
 # neovim is managed by bob (version manager)
@@ -80,15 +80,30 @@ brew "mistral-vibe"
 # ── Markdown ─────────────────────────────────────────────────────
 brew "glow"
 
+# ── Media CLI ────────────────────────────────────────────────────
+brew "mpv"
+brew "yt-dlp"
+
 # ── Misc ─────────────────────────────────────────────────────────
+brew "htop"
 brew "w3m"
+brew "watch"
+brew "wget"
+
+# ── Formatters (also used by conf/nvim) ──────────────────────────
+brew "prettierd"
+brew "stylua"
+
+# ── Node global CLIs ─────────────────────────────────────────────
+npm "@nestjs/cli"
+npm "pnpm"
 
 # ── GUI apps ──────────────────────────────────────────────────────
 cask "nikitabobko/tap/aerospace"
 cask "choosy"
 cask "claude"
 cask "claude-code"
-cask "cursor"
+cask "cold-turkey-blocker"
 cask "deepl"
 cask "docker-desktop"
 cask "firefox"
@@ -97,11 +112,12 @@ cask "google-chrome"
 cask "iina"
 # Menu bar: Ice hides clutter behind notch; @beta for macOS 26 Tahoe (conflicts with jordanbaird-ice stable)
 cask "jordanbaird-ice@beta"
-cask "languagetool"
+cask "languagetool-desktop"
 cask "mouseless"
 cask "nextcloud"
 cask "obsidian"
 cask "postman"
+cask "protonvpn"
 cask "raycast"
 cask "stats"
 cask "signal"
@@ -112,6 +128,7 @@ cask "todoist-app"
 cask "wezterm@nightly"
 cask "ghostty"
 cask "zed"
+cask "zoom"
 
 # ── Media / gaming / home ─────────────────────────────────────────
 cask "jellyfin-media-player"
@@ -120,8 +137,11 @@ cask "steam"
 
 # ── Keyboard ─────────────────────────────────────────────────────
 cask "qmk-toolbox"
-cask "vial"
 brew "picotool"
+# Layout analysis: rustup is keg-only (PATH set in conf/zsh/zshenv and bootstrap)
+brew "rustup"
+cargo "oxeylyzer", source: "https://github.com/O-X-E-Y/oxeylyzer"
+cargo "oxeylyzer-repl", source: "https://github.com/O-X-E-Y/oxeylyzer"
 
 # ── Mac App Store (requires `mas`) ───────────────────────────────
 mas "Amphetamine", id: 937984704

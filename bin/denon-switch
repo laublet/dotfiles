@@ -1,0 +1,48 @@
+#!/bin/bash
+# denon-switch.sh — macOS
+# Détecte l'apparition du hub USB et bascule le Denon sur AUX1 (Mac)
+
+DENON_IP="192.168.1.55"
+DENON_PORT=23
+DENON_INPUT="SIAUX1"
+HUB_VENDOR=1507
+HUB_PRODUCT=1552
+CHECK_INTERVAL=0.2
+
+hub_present=false
+
+is_hub_connected() {
+    ioreg -p IOUSB -l 2>/dev/null | grep -q "\"idVendor\" = $HUB_VENDOR"
+}
+
+send_denon_command() {
+    (echo "$1"; sleep 0.5) | nc -w 2 "$DENON_IP" "$DENON_PORT" 2>/dev/null
+    echo "$(date '+%H:%M:%S') → Envoyé: $1"
+}
+
+echo "🎛️  Denon Auto-Switch (macOS → $DENON_INPUT)"
+echo "   Denon: $DENON_IP | Hub: ${HUB_VENDOR}:${HUB_PRODUCT}"
+echo "   En attente du hub USB..."
+echo ""
+
+# État initial
+if is_hub_connected; then
+    hub_present=true
+    echo "$(date '+%H:%M:%S') Hub déjà connecté."
+fi
+
+while true; do
+    if is_hub_connected; then
+        if [ "$hub_present" = false ]; then
+            hub_present=true
+            echo "$(date '+%H:%M:%S') 🔌 Hub détecté!"
+            send_denon_command "$DENON_INPUT"
+        fi
+    else
+        if [ "$hub_present" = true ]; then
+            hub_present=false
+            echo "$(date '+%H:%M:%S') ⏏️  Hub déconnecté."
+        fi
+    fi
+    sleep "$CHECK_INTERVAL"
+done

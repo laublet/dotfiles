@@ -20,8 +20,34 @@ if [[ "$OS" == "Darwin" ]]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
+  # Homebrew ignores third-party taps until trusted: trust only what the Brewfile uses.
+  echo "==> Trusting third-party packages..."
+  brew tap nikitabobko/tap && brew trust --cask nikitabobko/tap/aerospace || true
+  brew tap felixkratz/formulae && brew trust --formula felixkratz/formulae/borders || true
+  brew tap anomalyco/tap && brew trust --formula anomalyco/tap/opencode-v2 || true
+
+  # Rust toolchain must exist before the Brewfile's `cargo` entries.
+  brew install rustup || true
+  export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"
+  if command -v rustup &>/dev/null && ! rustc --version &>/dev/null; then
+    rustup default stable || true
+  fi
+
+  # One failing app must not prevent the dotfiles from being linked.
   echo "==> Installing packages (Brewfile)..."
-  brew bundle --file="$BASEDIR/Brewfile"
+  BREW_FAILED=0
+  brew bundle --file="$BASEDIR/Brewfile" || BREW_FAILED=1
+
+  echo "==> Registering user fonts..."
+  swift "$BASEDIR/scripts/mac-register-fonts.swift" || true
+
+  if command -v pipx &>/dev/null; then
+    [[ -x "$HOME/.local/bin/osxphotos" ]] || pipx install osxphotos || true
+    # Editable: jalo reads its config and layouts from the source folder.
+    if [[ -d "$HOME/dev/utils/jalo" && ! -x "$HOME/.local/bin/jalo" ]]; then
+      pipx install --editable "$HOME/dev/utils/jalo" || true
+    fi
+  fi
 
 elif [[ "$OS" == "Linux" ]]; then
   echo "==> Installing packages (packages-linux.sh)..."
@@ -46,6 +72,11 @@ bash "$BASEDIR/install"
 
 # ── macOS post-link (Neovim.app, duti, bob) ───────────────────────
 if [[ "$OS" == "Darwin" ]]; then
+  # bob >= 4.3 stores data in Application Support; the dotfiles expect ~/.local/share/bob.
+  if [[ ! -e "$HOME/.local/share/bob" ]]; then
+    mkdir -p "$HOME/.local/share" "$HOME/Library/Application Support/bob"
+    ln -s "$HOME/Library/Application Support/bob" "$HOME/.local/share/bob"
+  fi
   if command -v bob &>/dev/null && [[ ! -x "${HOME}/.local/share/bob/nvim-bin/nvim" ]]; then
     echo "==> Installing Neovim via bob (v0.12.x — config targets nvim 0.12)..."
     bob use v0.12.5 || bob use stable
@@ -72,4 +103,10 @@ if [[ "$OS" == "Darwin" ]]; then
   echo "  mac-neovim-defaults     # Finder default app for .json, .csv, … (needs duti)"
   echo "  nvim -c MasonToolsInstallAll   # Mason formatters (prettierd, prettier, stylua, gofumpt)"
   echo "  nvim -c MasonInstall gopls       # Go LSP (needs: brew install go)"
+fi
+
+if [[ "${BREW_FAILED:-0}" -eq 1 ]]; then
+  echo ""
+  echo "WARNING: some Brewfile packages failed. List them with:"
+  echo "  brew bundle check --verbose --file=Brewfile"
 fi

@@ -10,5 +10,7 @@ unset _dotfiles_zsh_dir
 
 alias assume=". assume"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+# Homebrew rustup is keg-only and does not create ~/.cargo/env
+[[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"
 [[ -f "$HOME/.local/share/bob/env/env.sh" ]] && . "$HOME/.local/share/bob/env/env.sh"
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"

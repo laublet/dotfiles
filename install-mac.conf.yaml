@@ -56,6 +56,9 @@
     ~/.local/bin/mac-doctor:
       create: true
       path: bin/mac-doctor
+    ~/.local/bin/denon-switch:
+      create: true
+      path: bin/denon-switch
     ~/.local/bin/wezterm-output-picker:
       create: true
       path: bin/wezterm-output-picker

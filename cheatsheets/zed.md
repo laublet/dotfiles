@@ -257,7 +257,7 @@ These plugins live only in standalone Neovim — Zed has built-in or extension e
 | `surround.vim` / `nvim-surround` | Built into vim mode (`ys`, `cs`, `ds`). |
 | `comment.nvim` | Built into vim mode (`gc` / `gcc`). |
 | `trouble.nvim` | Diagnostics view (`Cmd + Shift + M`). |
-| `avante.nvim` / `supermaven` | Zed Agent + Edit Predictions. |
+| `avante.nvim` | Zed Agent + Edit Predictions. |
 | `obsidian.nvim` | No equivalent — keep Neovim for vault. |
 | `undotree` | No equivalent. |
 | `persistence.nvim` | Auto-restore last session (`restore_on_startup`). |

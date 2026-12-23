@@ -43,10 +43,7 @@ return {
             sg:accept()
             return
           end
-          local ok, sm = pcall(require, "supermaven-nvim.completion_preview")
-          if ok and sm.has_suggestion() then
-            sm.on_accept_suggestion()
-          elseif cmp.visible() then
+          if cmp.visible() then
             cmp.select_next_item()
           elseif luasnip.expand_or_jumpable() then
             luasnip.expand_or_jump()

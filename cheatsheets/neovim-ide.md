@@ -50,7 +50,7 @@ First install: `:Lazy sync` (needs network; `nvim-lint` is pinned in `lazy-lock.
 | Diagnostics jump | `]d` / `[d` |
 | Tasks (npm / make) | `<leader>or` · list `<leader>ot` · restart `<leader>oR` |
 | AI agent | `<leader>aa` ask · `<leader>at` sidebar · `<leader>ac` CLI split |
-| Inline complete (Cursor Tab) | Tab — Avante multi-edit ghost, puis Supermaven, puis menu cmp · Alt+l = accepter Avante · `<leader>as` = toggle |
+| Inline complete (Cursor Tab) | Tab — Avante multi-edit ghost (Mistral Codestral), puis menu cmp · Alt+l = accepter Avante · `<leader>as` = toggle |
 | Clear search | `<leader>uc` |
 | Yank path (abs / rel) | `<leader>yp` / `<leader>yr` |
 | Registers (fzf) | `<leader>vr` — Enter = coller ; Ctrl-x = vider le registre |
@@ -200,13 +200,12 @@ Exemples : `daf` supprime la fonction entière · `vif` sélectionne le corps ·
 
 | Tool | Role |
 |------|------|
-| Avante (`<leader>a*`) | Agent / chat sidebar (cursor-agent ACP by default) |
-| Avante auto-suggestions | **Cursor Tab** in insert: ghost multi-emplacements · provider **claude** (API key) — agent reste sur cursor ACP |
-| OpenCode (backup) | `:AvanteSwitchProvider opencode` + optional `<leader>ao` — vault runbook `Wiki/OpenCode — plan secours agent.md` |
-| Supermaven | Inline ghost single-cursor (fallback si pas de suggestion Avante) |
+| Avante (`<leader>a*`) | Agent / chat sidebar (Mistral `mistral-medium-latest` par défaut) |
+| Avante auto-suggestions | **Cursor Tab** in insert: ghost multi-emplacements · provider **codestral** / `codestral-latest` (`~/.config/mistral/api_key`) |
+| ACP fallback | `:AvanteSwitchProvider cursor` / `opencode` — vault runbook `Wiki/OpenCode — plan secours agent.md` |
 | nvim-cmp | Completion menu + snippets |
 
-Supermaven is off for markdown, Avante buffers, neo-tree, oil. Avante suggestions: `<leader>as` ou `:AvanteToggleSuggestion`.
+Avante suggestions : `<leader>as` ou `:AvanteToggleSuggestion` (le provider ACP ne peut pas streamer de ghost : avante est patché pour router le mode `suggesting` vers Mistral).
 
 ## Floats stuck?
 

@@ -238,7 +238,7 @@ Quick reference (Mason, debug, tests, troubleshooting): [neovim-ide.md](neovim-i
 | Space + z | Zoom toggle (maximize split — use on the tree to read long paths) |
 | Space + a + c | **cursor-agent** CLI in a vsplit on the right (toggle; raw TUI) |
 | Space + a + o | **opencode** CLI backup (vsplit; only if `vim.g.agent_backup = "opencode"` in `init.local.lua`) — runbook vault [[OpenCode — plan secours agent]] |
-| Space + a + a | Ask AI (avante → cursor-agent via ACP, Claude as fallback; secours: `:AvanteSwitchProvider opencode`) |
+| Space + a + a | Ask AI (avante → Mistral `mistral-medium-latest`; secours ACP: `:AvanteSwitchProvider cursor\|opencode`) |
 | Space + a + t | Toggle Avante sidebar |
 | Space + a + f | **Focus** Avante sidebar (more reliable than smart-splits arrows on multi-pane layouts) |
 | Space + a + r | Refresh Avante |
@@ -310,9 +310,9 @@ Mason: `:MasonInstall js-debug-adapter`. Optional: `.vscode/launch.json` loaded 
 
 | Layer | Tool | Role |
 |---|---|---|
-| Agent / chat | Avante (`Space + a*`) | Sidebar, cursor-agent via ACP (backup: OpenCode — vault runbook) |
-| Inline ghost | Supermaven | Code buffers only; off markdown, Avante, neo-tree, oil |
-| Completion menu | nvim-cmp + LSP + LuaSnip | Tab: Avante Cursor Tab ghost first, then Supermaven, then cmp/snippet |
+| Agent / chat | Avante (`Space + a*`) | Sidebar, Mistral `mistral-medium-latest` (backup: ACP — vault runbook) |
+| Inline ghost | Avante Cursor Tab | Mistral `codestral-latest` (`~/.config/mistral/api_key`) |
+| Completion menu | nvim-cmp + LSP + LuaSnip | Tab: Avante Cursor Tab ghost first, then cmp/snippet |
 | Lint (TS/JS) | eslint LSP + ts_ls | Mason: `eslint-lsp` |
 | Debug (TS/JS) | nvim-dap + js-debug-adapter | Mason: `js-debug-adapter` |
 | Tests | neotest (jest + vitest) | `Space + c + t` nearest |

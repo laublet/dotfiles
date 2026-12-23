@@ -4,6 +4,7 @@
 # ── Taps ──────────────────────────────────────────────────────────
 tap "nikitabobko/tap"
 tap "felixkratz/formulae"
+tap "anomalyco/tap"
 
 # ── CLI tools ─────────────────────────────────────────────────────
 brew "arttime"
@@ -53,6 +54,29 @@ brew "yazi"
 brew "zellij"
 brew "zoxide"
 
+# Referenced by conf/zsh, conf/nvim, justfile or daily workflow
+brew "direnv"
+brew "fnm"
+brew "gh"
+brew "lazygit"
+brew "pandoc"
+brew "pipx"
+brew "tmux"
+# nvim-treesitter main branch compiles parsers with the tree-sitter CLI
+brew "tree-sitter-cli"
+
+# ── GPG (perso commits are signed: conf/git/gitconfig-perso) ─────
+brew "gnupg"
+brew "pinentry-mac"
+
+# ── Sync (Research vault ↔ uruk) ─────────────────────────────────
+# After install: brew services start syncthing
+brew "syncthing"
+
+# ── AI agents (CLI) ──────────────────────────────────────────────
+brew "anomalyco/tap/opencode-v2"
+brew "mistral-vibe"
+
 # ── Markdown ─────────────────────────────────────────────────────
 brew "glow"
 
@@ -63,6 +87,7 @@ brew "w3m"
 cask "nikitabobko/tap/aerospace"
 cask "choosy"
 cask "claude"
+cask "claude-code"
 cask "cursor"
 cask "deepl"
 cask "docker-desktop"
@@ -88,8 +113,15 @@ cask "wezterm@nightly"
 cask "ghostty"
 cask "zed"
 
+# ── Media / gaming / home ─────────────────────────────────────────
+cask "jellyfin-media-player"
+cask "philips-hue-sync"
+cask "steam"
+
 # ── Keyboard ─────────────────────────────────────────────────────
 cask "qmk-toolbox"
+cask "vial"
+brew "picotool"
 
 # ── Mac App Store (requires `mas`) ───────────────────────────────
 mas "Amphetamine", id: 937984704

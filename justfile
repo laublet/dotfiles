@@ -52,6 +52,20 @@ homeserver:
 packages:
     brew bundle --file=Brewfile
 
+[doc("QMK: clone firmware (~1.3 GB, same version as the userspace CI) and link qmk_userspace")]
+[macos]
+qmk-setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    userspace="$HOME/dev/perso/qmk_userspace"
+    [[ -d "$userspace" ]] || { echo "Missing $userspace: git clone git@github.com:laublet/qmk_userspace.git"; exit 1; }
+    ref="$(sed -n 's/^ *qmk_ref: *//p' "$userspace/.github/workflows/build_binaries.yaml")"
+    if [[ ! -d "$HOME/qmk_firmware" ]]; then
+      git clone --depth 1 --branch "$ref" --recurse-submodules --shallow-submodules -j 8 \
+        https://github.com/qmk/qmk_firmware.git "$HOME/qmk_firmware"
+    fi
+    qmk config user.qmk_home="$HOME/qmk_firmware" user.overlay_dir="$userspace"
+
 [doc("Install Slack terminal tools: mise slkcli + slk-tui binary")]
 install-slack-terminal:
     cd "{{justfile_directory()}}" && mise install

@@ -12,5 +12,7 @@ alias assume=". assume"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 # Homebrew rustup is keg-only and does not create ~/.cargo/env
 [[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"
+# QMK ARM toolchain (keg-only)
+[[ -d /opt/homebrew/opt/arm-gcc-bin@14/bin ]] && export PATH="/opt/homebrew/opt/arm-gcc-bin@14/bin:$PATH"
 [[ -f "$HOME/.local/share/bob/env/env.sh" ]] && . "$HOME/.local/share/bob/env/env.sh"
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"

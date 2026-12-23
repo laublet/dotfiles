@@ -19,6 +19,7 @@ Then copy to the backup:
 | Syncthing identity | `~/Library/Application Support/Syncthing/{config.xml,*.pem}` |
 | Claude Code sessions and memory | `~/.claude/projects` (forgotten in 2026: history lost) |
 | Package inventory | `brew bundle dump --file=Brewfile.mac-snapshot`, `pipx list --short`, `ls /Applications` |
+| Raycast | command "Export Settings & Data" (forgotten in 2026), keep the export password in Bitwarden |
 | App settings without sync | Cold Turkey block lists, licence keys |
 
 Check that the passwords you need are in Bitwarden **and work** (Atuin's did not).
@@ -34,9 +35,10 @@ Check that the passwords you need are in Bitwarden **and work** (Atuin's did not
    An app already installed by hand makes its cask fail: move the app to the Trash and run it again.
 6. Run `just link-agents` once `vaults/Research` is in place.
 7. Import GPG, then copy the tokens back (`chmod 600`).
-8. Restore Atuin, Syncthing and Jellyfin as described below.
-9. Log in: Tailscale, Bitwarden, `gh auth login`, Firefox, Raycast, Signal, Todoist, Obsidian.
-10. Log out of macOS and back in, for the input source shortcut.
+8. Run `just qmk-setup` to be able to compile the keyboard firmware.
+9. Restore Atuin, Syncthing and Jellyfin as described below.
+10. Log in: Tailscale, Bitwarden, `gh auth login`, Firefox, Raycast, Signal, Todoist, Obsidian.
+11. Log out of macOS and back in, for the input source shortcut.
 
 ### Atuin
 
@@ -53,6 +55,15 @@ Then `brew services start syncthing`. Same identity files means no new pairing w
 ### Jellyfin
 
 Open Jellyfin Media Player and enter `https://jellyfin.loicaublet.fr`.
+
+### Raycast
+
+Import the `.rayconfig` with "Import Settings & Data". Without one: `just raycast-quicklinks`, then add
+`conf/raycast/scripts` as a Script Directory and follow `conf/raycast/extensions.md`.
+
+### Bitwarden on iPhone
+
+To paste passwords on the Mac: Settings > Other > Allow Universal Clipboard.
 
 ## Known traps
 

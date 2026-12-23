@@ -27,6 +27,10 @@ after-startup-command = [
     'exec-and-forget sleep 30 && ~/.config/aerospace/layout-dev-ws.sh',
 ]
 
+# v2 no longer infers persistent workspaces from the keybindings: list them.
+config-version = 2
+persistent-workspaces = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+
 start-at-login = true
 
 # Normalizations: simplifient l'arbre de tiling (recommandé par la doc)

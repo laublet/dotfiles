@@ -25,6 +25,7 @@ if [[ "$OS" == "Darwin" ]]; then
   brew tap nikitabobko/tap && brew trust --cask nikitabobko/tap/aerospace || true
   brew tap felixkratz/formulae && brew trust --formula felixkratz/formulae/borders || true
   brew tap anomalyco/tap && brew trust --formula anomalyco/tap/opencode-v2 || true
+  brew tap osx-cross/arm && brew trust --formula osx-cross/arm/arm-gcc-bin@14 || true
 
   # Rust toolchain must exist before the Brewfile's `cargo` entries.
   brew install rustup || true
@@ -43,6 +44,7 @@ if [[ "$OS" == "Darwin" ]]; then
 
   if command -v pipx &>/dev/null; then
     [[ -x "$HOME/.local/bin/osxphotos" ]] || pipx install osxphotos || true
+    [[ -x "$HOME/.local/bin/qmk" ]] || pipx install qmk || true
     # Editable: jalo reads its config and layouts from the source folder.
     if [[ -d "$HOME/dev/utils/jalo" && ! -x "$HOME/.local/bin/jalo" ]]; then
       pipx install --editable "$HOME/dev/utils/jalo" || true

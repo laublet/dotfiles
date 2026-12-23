@@ -5,6 +5,7 @@
 tap "nikitabobko/tap"
 tap "felixkratz/formulae"
 tap "anomalyco/tap"
+tap "osx-cross/arm"
 
 # ── CLI tools ─────────────────────────────────────────────────────
 brew "arttime"
@@ -138,6 +139,9 @@ cask "steam"
 # ── Keyboard ─────────────────────────────────────────────────────
 cask "qmk-toolbox"
 brew "picotool"
+# ARM compiler for QMK (Kyria = RP2040). QMK CLI: pipx in bootstrap; firmware: just qmk-setup
+brew "osx-cross/arm/arm-gcc-bin@14"
+brew "make" # QMK needs GNU make 4 (used as `gmake`)
 # Layout analysis: rustup is keg-only (PATH set in conf/zsh/zshenv and bootstrap)
 brew "rustup"
 cargo "oxeylyzer", source: "https://github.com/O-X-E-Y/oxeylyzer"

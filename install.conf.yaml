@@ -121,6 +121,18 @@
       create: true
       force: true
       path: conf/opencode/prompts/build.txt
+    ~/.config/opencode/agents:
+      create: true
+      force: true
+      path: conf/opencode/agents
+    ~/.config/opencode/tui.json:
+      create: true
+      force: true
+      path: conf/opencode/tui.json
+    ~/.config/opencode/cli.json:
+      create: true
+      force: true
+      path: conf/opencode/cli.json
 
     # local bin (cross-platform helpers; mac-only scripts linked in install-mac.conf.yaml)
     ~/.local/bin/yazi-pick:
@@ -157,6 +169,10 @@
     ~/.local/bin/research-vault-mcp-remote:
       create: true
       path: bin/research-vault-mcp-remote
+    # stdio -> Streamable HTTP bridge used by research-vault-mcp-remote (token from env)
+    ~/.local/bin/mcp-http-bridge:
+      create: true
+      path: bin/mcp-http-bridge
     # macOS Choosy URL opener (harmless on Linux; zsh only wraps open on darwin)
     ~/.local/bin/mac-open:
       create: true

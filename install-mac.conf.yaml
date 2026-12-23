@@ -16,6 +16,18 @@
       create: true
       path: conf/aerospace
 
+    # rex terminal (keybindings migrated from WezTerm / zellij)
+    ~/.config/rex/init.lua:
+      create: true
+      force: true
+      path: conf/rex/init.lua
+
+    # claude code user settings (SessionStart hook → rex, theme, model effort)
+    ~/.claude/settings.json:
+      create: true
+      force: true
+      path: conf/claude/settings.json
+
     # lazydocker (macOS path)
     ~/Library/Application Support/jesseduffield/lazydocker/config.yml:
       create: true

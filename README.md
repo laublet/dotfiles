@@ -23,7 +23,7 @@ just packages             # full desktop (default)
 just
 ```
 
-**macOS after bootstrap:** `bob install v0.11.5` (or `stable`) if `nvim` is missing; Mason installs `prettierd` / `prettier` / `stylua` on first run. Finder defaults for `.json`, `.csv`, etc.: `just mac-neovim-defaults` (needs `duti` + `~/Applications/Neovim.app` from dotbot).
+**macOS after bootstrap:** `bob use v0.12.5` (or `stable`) if `nvim` is missing; `just link-agents` once `vaults/Research` is cloned; Mason installs `prettierd` / `prettier` / `stylua` on first run. Finder defaults for `.json`, `.csv`, etc.: `just mac-neovim-defaults` (needs `duti` + `~/Applications/Neovim.app` from dotbot).
 
 ### Profiles
 

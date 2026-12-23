@@ -47,8 +47,8 @@ bash "$BASEDIR/install"
 # ── macOS post-link (Neovim.app, duti, bob) ───────────────────────
 if [[ "$OS" == "Darwin" ]]; then
   if command -v bob &>/dev/null && [[ ! -x "${HOME}/.local/share/bob/nvim-bin/nvim" ]]; then
-    echo "==> Installing Neovim via bob (pin v0.11.x — see Brewfile)..."
-    bob install v0.11.5 || bob install stable
+    echo "==> Installing Neovim via bob (v0.12.x — config targets nvim 0.12)..."
+    bob use v0.12.5 || bob use stable
   fi
 fi
 
@@ -67,7 +67,8 @@ echo "==> Done! Restart your shell or run: exec zsh"
 if [[ "$OS" == "Darwin" ]]; then
   echo ""
   echo "macOS extras (if not applied during install):"
-  echo "  bob install v0.11.5     # if nvim missing (0.11 pin)"
+  echo "  bob use v0.12.5         # if nvim missing (config targets 0.12)"
+  echo "  just link-agents        # after cloning ~/dev/perso/vaults/Research (skills, CLAUDE.md, MCP)"
   echo "  mac-neovim-defaults     # Finder default app for .json, .csv, … (needs duti)"
   echo "  nvim -c MasonToolsInstallAll   # Mason formatters (prettierd, prettier, stylua, gofumpt)"
   echo "  nvim -c MasonInstall gopls       # Go LSP (needs: brew install go)"

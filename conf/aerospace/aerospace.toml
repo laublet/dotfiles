@@ -54,12 +54,12 @@ default-root-container-orientation = 'vertical'
 key-mapping.preset = 'qwerty'
 
 [gaps]
-inner.horizontal = 26
-inner.vertical =   26
-outer.left =       14
-outer.bottom =     14
-outer.top =        14
-outer.right =      14
+inner.horizontal = 10
+inner.vertical =   10
+outer.left =       8
+outer.bottom =     8
+outer.top =        8
+outer.right =      8
 
 [exec]
 inherit-env-vars = true

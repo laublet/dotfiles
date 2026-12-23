@@ -68,6 +68,17 @@ if [[ ! -d "${ZDOTDIR:-$HOME}/.zprezto/contrib/fzf-tab" ]]; then
   git clone https://github.com/Aloxaf/fzf-tab "${ZDOTDIR:-$HOME}/.zprezto/contrib/fzf-tab"
 fi
 
+# ── Wallpaper (applied by mac-appearance during the link step) ────
+if [[ "$OS" == "Darwin" ]]; then
+  # shellcheck source=conf/theme/dracula.env
+  source "$BASEDIR/conf/theme/dracula.env"
+  if [[ -n "${WALLPAPER_URL:-}" && ! -f "$WALLPAPER" ]]; then
+    echo "==> Downloading wallpaper..."
+    mkdir -p "$(dirname "$WALLPAPER")"
+    curl -fsSL -o "$WALLPAPER.tmp" "$WALLPAPER_URL" && mv "$WALLPAPER.tmp" "$WALLPAPER" || rm -f "$WALLPAPER.tmp"
+  fi
+fi
+
 # ── Link dotfiles ─────────────────────────────────────────────────
 echo "==> Linking dotfiles..."
 bash "$BASEDIR/install"
